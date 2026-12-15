@@ -1,12 +1,12 @@
 import type { Project } from '../project';
 
-export const designSystem: Project = {
-  slug: 'design-system',
-  name: 'Design system',
+export const thali: Project = {
+  slug: 'thali',
+  name: 'Thali',
   status: 'coming-soon',
-  oneLine: 'A React kit of accessible parts, themed by design tokens, for web and native screens.',
+  oneLine: "SPICE's design system: accessible React parts, themed by tokens, for web and native.",
   summary:
-    'The design system is the one set of parts SPICE draws every screen with: tokens for colour, type, space and motion, and accessible React parts in light and dark, for the web and React Native. It ships a neutral theme, Salt, and takes your own.',
+    'Thali is the design system SPICE draws every screen with: tokens for colour, type, space and motion, and accessible React parts in light and dark, for the web and React Native. It ships a neutral theme, Salt, and takes your own.',
   audience: 'For product teams who want accessible screens that look like one product, without writing their own components.',
   features: [
     {
@@ -32,11 +32,6 @@ export const designSystem: Project = {
     'Compose each screen from its parts and their props.',
     'Run its check over your files: it flags anything drawn by hand.',
   ],
-  agentCall: {
-    ask: 'Make sure the new screen uses only our design kit.',
-    name: 'Design kit: check UI',
-    input: 'kit-check app/',
-    output: 'Every part is from the kit: no CSS or component of its own.',
-  },
+  mark: { src: '/projects/thali.svg', alt: '', width: 32, height: 32 },
   builtBy: 'Built by SPICE, which draws its staff tools, its website and its customer app with it.',
 };

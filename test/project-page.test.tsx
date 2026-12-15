@@ -55,16 +55,14 @@ describe('a coming-soon project page', () => {
       for (const href of hrefs) expect(href).not.toMatch(/github\.com\/spiceopenlab\/./i);
       expect(container.textContent).not.toMatch(/licen[cs]e/i);
       expect(container.textContent).not.toMatch(/npm install|pnpm add|npx /);
-      // The example agent session shows its tool call's input as code; no code block stands anywhere else on the page.
-      const blocks = [...container.querySelectorAll('code, pre')].filter((block) => !block.closest('[role="log"]'));
-      expect(blocks).toHaveLength(0);
+      expect(container.querySelectorAll('code, pre')).toHaveLength(0);
       expect(screen.queryByRole('region', { name: 'Get started' })).toBeNull();
     },
   );
 
-  it('shows the kit specimens and the theme line on the design system page only', () => {
-    const design = PROJECTS.find((project) => project.slug === 'design-system');
-    if (!design) throw new Error('no design system entry');
+  it('shows the kit specimens and the theme line on Thali\'s page only', () => {
+    const design = PROJECTS.find((project) => project.slug === 'thali');
+    if (!design) throw new Error('no Thali entry');
     renderPage(design);
     const specimens = screen.getByRole('region', { name: 'A look at the parts' });
     for (const part of ['Button', 'Tag', 'Badge', 'Stat', 'Meter'])
@@ -78,20 +76,16 @@ describe('a coming-soon project page', () => {
   });
 });
 
-describe('a project page\'s agent call', () => {
-  it.each([
-    ['pepper', 'Pepper: publish spec'],
-    ['tabrika', 'Tabrika: open screen'],
-    ['design-system', 'Design kit: check UI'],
-  ])('%s: its hero shows its own tool call alone, done, in a session marked as an example', (slug, call) => {
+describe('a project page\'s theme', () => {
+  it.each(['pepper', 'tabrika', 'thali'])('%s: the page wears its own theme, and its hero shows its logo and no example session', (slug) => {
     const project = PROJECTS.find((entry) => entry.slug === slug);
     if (!project) throw new Error(`no project ${slug}`);
     renderPage(project);
-    const log = within(hero(project.name)).getByRole('log', { name: 'An example agent session' });
-    expect(within(log).getByText(call)).toBeInTheDocument();
-    expect(within(log).getAllByText('Done')).toHaveLength(1);
-    expect(within(log).getByText(project.agentCall.ask)).toBeInTheDocument();
-    expect(within(log).getByRole('button', { name: /Example session/ })).toBeInTheDocument();
+    const scope = hero(project.name).closest('[data-sp-theme]');
+    expect(scope?.getAttribute('data-sp-theme')).toBe(slug);
+    expect(scope?.contains(screen.getByRole('region', { name: 'What it does' }))).toBe(true);
+    expect(hero(project.name).querySelector('[data-avatar] img')?.getAttribute('src')).toBe(`/projects/${slug}.svg`);
+    expect(screen.queryByRole('log')).toBeNull();
   });
 });
 
@@ -122,9 +116,10 @@ describe('Tabrika, open', () => {
       'https://github.com/spiceopenlab/tabrika',
     );
     expect(within(start).getByText('Licence: MIT')).toBeInTheDocument();
-    await screen.findAllByText(/git clone https:\/\/github\.com\/spiceopenlab\/tabrika\.git/);
+    await screen.findAllByText(/brew install git node pnpm agent-browser && npx tabrika install chrome/);
     expect(within(hero('Tabrika')).getByText('Open source')).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/Coming soon/);
+    expect(container.textContent).not.toMatch(/git clone/);
   });
 });
 
@@ -149,5 +144,15 @@ describe('a project with no mark', () => {
     const avatar = hero('Example project').querySelector('[data-avatar]');
     expect(avatar).toHaveAttribute('data-state', 'initials');
     expect(avatar?.textContent).toBe(initials);
+  });
+});
+
+describe('what a project does', () => {
+  it.each(PROJECTS.map((project) => [project.name, project] as const))('%s opens with its summary, before its features', (_name, project) => {
+    renderPage(project);
+    const region = screen.getByRole('region', { name: 'What it does' });
+    const summary = within(region).getByText(project.summary);
+    const first = within(region).getByRole('heading', { level: 3, name: project.features[0]?.title ?? '' });
+    expect(summary.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

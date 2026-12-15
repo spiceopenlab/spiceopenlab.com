@@ -1,0 +1,13 @@
+{
+  "name": "tabrika",
+  "action": "oklch(0.50 0.20 285)",
+  "neutral": 280,
+  "accent": "oklch(0.68 0.16 300)",
+  "font": [
+    "Inter",
+    "Inter Fallback",
+    "ui-sans-serif",
+    "system-ui",
+    "sans-serif"
+  ]
+}

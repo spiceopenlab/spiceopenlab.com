@@ -4,3 +4,6 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+# Each open project's theme CSS: made from its input by the installed kit at build, dev and test time (scripts/project-themes.mjs).
+vendor/project-themes/*.css

@@ -6,8 +6,7 @@ export const tabrika: Project = {
   status: 'open',
   repository: 'https://github.com/spiceopenlab/tabrika',
   licence: 'MIT',
-  install:
-    'git clone https://github.com/spiceopenlab/tabrika.git ~/.tabrika/app && cd ~/.tabrika/app && pnpm install && node src/cli/main.ts install chrome',
+  install: 'brew install git node pnpm agent-browser && npx tabrika install chrome',
   oneLine: 'Lets AI agents use your own browser, with your sign-ins, in background tabs.',
   summary:
     'Tabrika gives an AI agent your running Chrome, Brave or Edge instead of a fresh browser. Agents work with your sign-ins in their own tabs, behind your work, at full speed, and many agents can work at once.',
@@ -39,17 +38,6 @@ export const tabrika: Project = {
     'A small relay on your computer answers agents as if it were the browser.',
     'The tabrika command runs your agent with the right connection, one session per agent.',
   ],
-  agentCall: {
-    ask: 'Check the new screen in my browser, signed in as me.',
-    name: 'Tabrika: open screen',
-    input: 'open https://example.com/new-screen',
-    output: 'Opened in a background tab of your browser, with your sign-ins. Your own tabs were not touched.',
-  },
   builtBy: 'Built by SPICE, whose own agents work in the team’s browsers with it every day.',
-  mark: {
-    src: '/projects/tabrika.png',
-    alt: 'Tabrika: your tab in front, an agent at work in the tab behind it',
-    width: 224,
-    height: 224,
-  },
+  mark: { src: '/projects/tabrika.svg', alt: '', width: 32, height: 32 },
 };

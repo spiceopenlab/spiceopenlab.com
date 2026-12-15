@@ -1,0 +1,13 @@
+{
+  "name": "pepper",
+  "action": "oklch(0.52 0.14 145)",
+  "neutral": 150,
+  "accent": "oklch(0.72 0.17 135)",
+  "font": [
+    "Inter",
+    "Inter Fallback",
+    "ui-sans-serif",
+    "system-ui",
+    "sans-serif"
+  ]
+}

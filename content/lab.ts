@@ -6,7 +6,7 @@ export const LAB = {
   origin: 'https://www.spiceopenlab.com',
   title: 'SPICE Open Lab: the AI team’s tools, in the open',
   description:
-    'SPICE Open Lab is where SPICE, a team that builds with AI agents, opens the tools it made for them: Pepper, Tabrika and the design system.',
+    'SPICE Open Lab is where SPICE, a team that builds with AI agents, opens the tools it made for them: Pepper, Tabrika and Thali, its design system.',
   kicker: 'SPICE Open Lab',
   headline: 'The AI team’s tools, in the open',
   lede: 'SPICE is a small team that builds with AI agents every day. These are the tools we made for them, opened one at a time.',
@@ -35,20 +35,6 @@ export const LAB = {
       },
     ],
   },
-  session: {
-    label: 'An example agent session',
-    you: 'You',
-    agent: 'Agent',
-    ask: 'Draft the spec for the new screen, check it in my browser, and share it with the team.',
-    note: {
-      title: 'Example session',
-      label: 'AI – Example session: show information',
-      body: 'An illustration of how an agent uses the three tools, written for this page. Not a live session.',
-    },
-    opening: 'On it.',
-    closing: 'Done: the spec is up, checked against the kit, and shared.',
-    order: ['tabrika', 'design-system', 'pepper'],
-  },
   about: {
     id: 'about',
     title: 'About the lab',
@@ -66,6 +52,7 @@ export const LAB = {
     spice: { label: 'SPICE', href: 'https://spice-finance.com' },
   },
   footer: {
+    tagline: 'The tools SPICE’s AI team uses every day, opened one at a time.',
     legal: '© 2026 SPICE Finance Ltd. Each project names its own licence when it opens.',
   },
 } as const;

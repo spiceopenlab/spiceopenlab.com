@@ -32,11 +32,6 @@ export const pepper: Project = {
     'Publish a file or a folder and get its link.',
     'Share the link with the people who should see it.',
   ],
-  agentCall: {
-    ask: 'Write up the spec for the new screen and share it with the team.',
-    name: 'Pepper: publish spec',
-    input: 'publish spec.html --share team',
-    output: 'Published on a link you own and shared with the team.',
-  },
+  mark: { src: '/projects/pepper.svg', alt: '', width: 32, height: 32 },
   builtBy: 'Built by SPICE, where it carries every spec, wireframe and review page the team shares.',
 };

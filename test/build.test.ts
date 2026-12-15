@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { LAB } from '../content/lab';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'out');
@@ -34,18 +35,19 @@ const FILES = [
   'index.html',
   'pepper/index.html',
   'tabrika/index.html',
-  'design-system/index.html',
+  'thali/index.html',
   '404.html',
   'sitemap.xml',
   'robots.txt',
   '_headers',
+  '_redirects',
 ];
 
 const PAGES: [file: string, canonical: string][] = [
   ['index.html', `${ORIGIN}/`],
   ['pepper/index.html', `${ORIGIN}/pepper/`],
   ['tabrika/index.html', `${ORIGIN}/tabrika/`],
-  ['design-system/index.html', `${ORIGIN}/design-system/`],
+  ['thali/index.html', `${ORIGIN}/thali/`],
 ];
 
 describe('the static build', () => {
@@ -80,7 +82,31 @@ describe('the static build', () => {
   it('titles each project page with its display name', () => {
     expect(parse('pepper/index.html').title).toMatch(/^Pepper\b/);
     expect(parse('tabrika/index.html').title).toMatch(/^Tabrika\b/);
-    expect(parse('design-system/index.html').title).toMatch(/^Design system\b/);
+    expect(parse('thali/index.html').title).toMatch(/^Thali\b/);
+  });
+
+  it('sends the design system\'s old address to Thali\'s page, for good', () => {
+    expect(existsSync(join(OUT, 'design-system'))).toBe(false);
+    expect(read('_redirects').split('\n')).toContain('/design-system/ /thali/ 301');
+  });
+
+  it('draws each project\'s card and page in its own theme', () => {
+    // a theme scope, not the portal its provider keeps beside it for overlays
+    const themes = (doc: Document) => [...doc.querySelectorAll('main [data-sp-theme]:not([data-sp-portal])')].map((node) => node.getAttribute('data-sp-theme'));
+    expect(themes(parse('index.html'))).toEqual(['pepper', 'tabrika', 'thali']);
+    for (const slug of ['pepper', 'tabrika', 'thali']) {
+      const doc = parse(`${slug}/index.html`);
+      expect(themes(doc)).toEqual([slug]);
+      expect(doc.querySelector(`main img[src="/projects/${slug}.svg"]`)).not.toBeNull();
+    }
+  });
+
+  it('closes every page with the lab\'s name and its line', () => {
+    for (const [file] of PAGES) {
+      const footer = parse(file).querySelector('footer')?.textContent ?? '';
+      expect(footer).toContain(LAB.name);
+      expect(footer).toContain(LAB.footer.tagline);
+    }
   });
 
   it('lists the four pages in the sitemap and allows indexing', () => {

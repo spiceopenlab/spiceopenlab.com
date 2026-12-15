@@ -43,17 +43,17 @@ describe('statusTag', () => {
 describe('the content files', () => {
   it('pass the content check, each slug its file name and used once', async () => {
     const entries = await load(CONTENT);
-    expect(entries.map(({ file }) => file)).toEqual(['design-system.ts', 'pepper.ts', 'tabrika.ts']);
+    expect(entries.map(({ file }) => file)).toEqual(['pepper.ts', 'tabrika.ts', 'thali.ts']);
     expect(checkProjects(entries)).toEqual([]);
     for (const { file, project } of entries) expect(`${String(project.slug)}.ts`).toBe(file);
     expect(new Set(entries.map(({ project }) => project.slug)).size).toBe(entries.length);
   });
 
-  it('are listed once each, in the order Pepper, Tabrika, Design system, with one display name each', async () => {
+  it('are listed once each, in the order Pepper, Tabrika, Thali, with one display name each', async () => {
     const slugs = (await load(CONTENT)).map(({ project }) => project.slug).sort();
     expect(PROJECTS.map((project) => project.slug).sort()).toEqual(slugs);
-    expect(PROJECTS.map((project) => project.name)).toEqual(['Pepper', 'Tabrika', 'Design system']);
-    expect(PROJECTS.find((project) => project.name === 'Design system')?.slug).toBe('design-system');
+    expect(PROJECTS.map((project) => project.name)).toEqual(['Pepper', 'Tabrika', 'Thali']);
+    expect(PROJECTS.find((project) => project.name === 'Thali')?.slug).toBe('thali');
   });
 
   it('keep each name, one line, summary and list of features within its limits', () => {
@@ -63,14 +63,6 @@ describe('the content files', () => {
       expect(project.summary.length).toBeLessThanOrEqual(LIMITS.summary);
       expect(project.features.length).toBeGreaterThanOrEqual(LIMITS.featuresMin);
       expect(project.features.length).toBeLessThanOrEqual(LIMITS.featuresMax);
-    }
-  });
-
-  it('give each project an agent call named for its own tool, its output within its limit', () => {
-    const tool: Record<string, string> = { pepper: 'Pepper', tabrika: 'Tabrika', 'design-system': 'Design kit' };
-    for (const project of PROJECTS) {
-      expect(project.agentCall.name.startsWith(`${tool[project.slug]}: `), project.slug).toBe(true);
-      expect(project.agentCall.output.length).toBeLessThanOrEqual(LIMITS.callOutput);
     }
   });
 
@@ -87,12 +79,13 @@ describe('the content files', () => {
     }
   });
 
-  it('draw each mark from a PNG the site serves', () => {
-    for (const project of PROJECTS)
+  it('give every project a mark: an SVG the site serves, named for its slug', () => {
+    for (const project of PROJECTS) {
+      expect(project.mark?.src, project.slug).toBe(`/projects/${project.slug}.svg`);
       if (project.mark) {
-        expect(project.mark.src).toMatch(/^\/projects\/[a-z0-9-]+\.png$/);
         expect(existsSync(join(ROOT, 'public', project.mark.src))).toBe(true);
       }
+    }
   });
 });
 
@@ -143,10 +136,12 @@ describe('the content check', () => {
     ).toContain('example.ts: slug "example" is already used by example.ts');
   });
 
-  it('refuses a mark that is not a PNG under /projects/', () => {
-    const mark = { src: '/projects/example.svg', alt: 'Example', width: 224, height: 224 };
+  it('takes a PNG or an SVG mark under /projects/, and refuses any other', () => {
+    for (const src of ['/projects/example.svg', '/projects/example.png'])
+      expect(checkProject({ ...example, mark: { src, alt: '', width: 32, height: 32 } }, 'example.ts')).toEqual([]);
+    const mark = { src: '/projects/example.gif', alt: 'Example', width: 224, height: 224 };
     expect(checkProject({ ...example, mark }, 'example.ts')).toEqual([
-      'example.ts: mark must be a PNG under /projects/, not "/projects/example.svg"',
+      'example.ts: mark must be a PNG or an SVG under /projects/, not "/projects/example.gif"',
     ]);
   });
 });

@@ -23,7 +23,7 @@ function FollowLinks() {
 /** An open project's next step: its install command, its repository and its licence. */
 function GetStarted({ project }: { project: OpenProject }) {
   return (
-    <Section title="Get started" headingLevel={2}>
+    <Section title="Get started" headingLevel={2} entrance>
       <Stack gap={4}>
         <Code prompt label="Install">
           {project.install}
@@ -41,7 +41,7 @@ function GetStarted({ project }: { project: OpenProject }) {
 export function ProjectNextStep({ project }: { project: Project }) {
   if (project.status === 'open') return <GetStarted project={project} />;
   return (
-    <Section title={LAB.next.title} headingLevel={2}>
+    <Section title={LAB.next.title} headingLevel={2} entrance>
       <Stack gap={4}>
         <Text>{LAB.next.comingSoon}</Text>
         <FollowLinks />
@@ -54,7 +54,7 @@ export function ProjectNextStep({ project }: { project: Project }) {
 export function LabNextStep({ projects }: { projects: readonly Project[] }) {
   const allComingSoon = projects.every((project) => project.status === 'coming-soon');
   return (
-    <Section title={LAB.next.title} headingLevel={2}>
+    <Section title={LAB.next.title} headingLevel={2} entrance>
       <Stack gap={4}>
         <Text>{allComingSoon ? LAB.next.comingSoon : LAB.next.someOpen}</Text>
         <FollowLinks />

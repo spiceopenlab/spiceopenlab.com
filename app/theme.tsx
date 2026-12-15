@@ -3,11 +3,15 @@
 // theme. Every name it exports is part of that contract: THEME, MODE, STORAGE_KEY, TYPE_CREDIT, THEME_NOTE and SiteTheme.
 import { ThemeProvider } from '@spiceopenlab/ui/theme-provider';
 import type { ReactNode } from 'react';
-// The kit's foundation in the kit's order: Salt's scale and colours, Salt's faces, then the kit's reset and parts.
+// The kit's foundation in the kit's order: Salt's scale and colours, Salt's faces, the kit's reset and parts, then each open
+// project's theme, made by the kit's createTheme (vendor/project-themes), for the regions that wear it.
 import '@spiceopenlab/tokens/salt.css';
 import '@spiceopenlab/tokens/fonts.css';
 import '@spiceopenlab/ui/reset.css';
 import '@spiceopenlab/ui/styles.css';
+import '@spiceopenlab-site/design/pepper.css';
+import '@spiceopenlab-site/design/tabrika.css';
+import '@spiceopenlab-site/design/thali.css';
 
 /** The theme `<html>` carries and the pre-paint script and the provider default to. */
 export const THEME = 'salt';
@@ -22,7 +26,7 @@ export const STORAGE_KEY = 'spiceopenlab-theme';
 export const TYPE_CREDIT: string | null = null;
 
 /** The line under the design system's specimens: which theme the reader sees. */
-export const THEME_NOTE = "Shown in the kit's open theme, Salt.";
+export const THEME_NOTE = "Shown in Thali's own theme, made with its createTheme. The open kit ships the neutral Salt theme.";
 
 /** The provider every page sits in once: the kit's own, in Salt. */
 export function SiteTheme({ children }: { children: ReactNode }) {

@@ -1,0 +1,13 @@
+{
+  "name": "thali",
+  "action": "oklch(0.62 0.13 75)",
+  "neutral": 70,
+  "accent": "oklch(0.75 0.15 85)",
+  "font": [
+    "Inter",
+    "Inter Fallback",
+    "ui-sans-serif",
+    "system-ui",
+    "sans-serif"
+  ]
+}

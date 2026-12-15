@@ -21,6 +21,9 @@ importers:
       '@fontsource-variable/source-serif-4':
         specifier: ^5.2.9
         version: 5.3.2
+      '@spiceopenlab-site/design':
+        specifier: link:vendor/project-themes
+        version: link:vendor/project-themes
       '@spiceopenlab/tokens':
         specifier: file:vendor/spice-design/spiceopenlab-tokens-0.74.1.tgz
         version: file:vendor/spice-design/spiceopenlab-tokens-0.74.1.tgz(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)

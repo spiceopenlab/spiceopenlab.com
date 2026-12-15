@@ -29,8 +29,23 @@ describe('the index', () => {
     const cards = within(screen.getByRole('region', { name: LAB.projects.title })).getAllByRole('listitem');
     expect(cards).toHaveLength(3);
     const links = cards.map((card) => within(card).getByRole('link'));
-    expect(links.map((link) => link.textContent)).toEqual(['Pepper', 'Tabrika', 'Design system']);
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/pepper/', '/tabrika/', '/design-system/']);
+    expect(links.map((link) => link.textContent)).toEqual(['Pepper', 'Tabrika', 'Thali']);
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/pepper/', '/tabrika/', '/thali/']);
+  });
+
+  it('draws each card in its project\'s own theme, with its logo', () => {
+    renderIndex();
+    const cards = within(screen.getByRole('region', { name: LAB.projects.title })).getAllByRole('listitem');
+    expect(cards.map((card) => card.querySelector('[data-sp-theme]')?.getAttribute('data-sp-theme'))).toEqual([
+      'pepper',
+      'tabrika',
+      'thali',
+    ]);
+    expect(cards.map((card) => card.querySelector('[data-avatar] img')?.getAttribute('src'))).toEqual([
+      '/projects/pepper.svg',
+      '/projects/tabrika.svg',
+      '/projects/thali.svg',
+    ]);
   });
 
   it('tags Tabrika "Open source" and the other two "Coming soon"', () => {
@@ -43,16 +58,14 @@ describe('the index', () => {
     for (const card of [pepper, kit]) expect(within(card).getByText('Coming soon')).toBeInTheDocument();
   });
 
-  it('shows an agent at work beside the title: two messages, the example mark and the three tools, each done', () => {
+  it('opens on the lab title, its two actions and no example session', () => {
     renderIndex();
-    expect(screen.getByRole('heading', { level: 1, name: 'The AI team’s tools, in the open' })).toBeInTheDocument();
-    const log = screen.getByRole('log', { name: 'An example agent session' });
-    expect(within(log).getByText('You')).toBeInTheDocument();
-    expect(within(log).getByText('Agent')).toBeInTheDocument();
-    expect(within(log).getByRole('button', { name: /Example session/ })).toBeInTheDocument();
-    const calls = ['Tabrika: open screen', 'Design kit: check UI', 'Pepper: publish spec'];
-    for (const name of calls) expect(within(log).getByText(name)).toBeInTheDocument();
-    expect(within(log).getAllByText('Done')).toHaveLength(3);
+    const title = screen.getByRole('heading', { level: 1, name: 'The AI team’s tools, in the open' });
+    const hero = title.closest('section');
+    if (!hero) throw new Error('no hero');
+    expect(within(hero).getByRole('link', { name: LAB.actions.projects.label })).toHaveAttribute('href', LAB.actions.projects.href);
+    expect(within(hero).getByRole('link', { name: LAB.actions.github.label })).toHaveAttribute('href', LAB.actions.github.href);
+    expect(screen.queryByRole('log')).toBeNull();
   });
 
   it('has the sections "How we work" and "About the lab"', () => {

@@ -11,12 +11,6 @@ export type ProjectImage = { src: string; alt: string; width: number; height: nu
 
 export type ProjectFeature = { title: string; body: string };
 
-/**
- * What an agent asks of the project and the one tool call it makes, as the example session draws it (components/agent-session.tsx):
- * the person's ask, the tool's name as "<Tool>: <action>", what it was given and what it gave back.
- */
-export type AgentCall = { ask: string; name: string; input: string; output: string };
-
 type ProjectBase = {
   /** The page's path segment, equal to the content file's name. */
   slug: string;
@@ -34,9 +28,7 @@ type ProjectBase = {
   howItWorks: readonly string[];
   /** Who builds it. */
   builtBy: string;
-  /** The project at work in the example agent session. */
-  agentCall: AgentCall;
-  /** The project's mark, a PNG under `public/projects/`; with none, the kit's Avatar draws the initials. */
+  /** The project's mark, a PNG or an SVG under `public/projects/`; with none, the kit's Avatar draws the initials. */
   mark?: ProjectImage;
   /** A picture of the project at work. */
   preview?: ProjectImage;
@@ -61,10 +53,7 @@ export type OpenProject = ProjectBase & {
 
 export type Project = ComingSoonProject | OpenProject;
 
-export const LIMITS = { name: 24, oneLine: 90, summary: 320, featuresMin: 3, featuresMax: 6, callName: 40, callOutput: 140 } as const;
-
-/** A tool call's name: the tool, a colon, then what it does. */
-export const CALL_NAME = /^[A-Z][A-Za-z ]*: [a-z].*$/;
+export const LIMITS = { name: 24, oneLine: 90, summary: 320, featuresMin: 3, featuresMax: 6 } as const;
 
 /** Where an open project's code lives. */
 export const REPOSITORY = /^https:\/\/github\.com\/spiceopenlab\/[A-Za-z0-9._-]+$/;
@@ -88,7 +77,7 @@ export const SPDX_LICENCES: ReadonlySet<string> = new Set([
   'Unlicense',
 ]);
 
-const MARK = /^\/projects\/[a-z0-9-]+\.png$/;
+const MARK = /^\/projects\/[a-z0-9-]+\.(?:png|svg)$/;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -100,7 +89,7 @@ function checkImage(value: unknown, what: string, say: (problem: string) => void
     say(`${what} needs a src and an alt`);
     return;
   }
-  if (png && !MARK.test(value.src)) say(`${what} must be a PNG under /projects/, not "${value.src}"`);
+  if (png && !MARK.test(value.src)) say(`${what} must be a PNG or an SVG under /projects/, not "${value.src}"`);
   if (!Number.isInteger(value.width) || !Number.isInteger(value.height)) say(`${what} needs its width and height`);
 }
 
@@ -126,15 +115,6 @@ export function checkProject(entry: unknown, file: string): string[] {
     say('each feature needs a title and a body');
   if (!Array.isArray(entry.howItWorks) || entry.howItWorks.length === 0 || !entry.howItWorks.every(isText))
     say('how it works needs at least one step');
-  const call = entry.agentCall;
-  if (!isRecord(call) || !isText(call.ask) || !isText(call.name) || !isText(call.input) || !isText(call.output))
-    say('agentCall needs an ask, a name, an input and an output');
-  else {
-    if (!CALL_NAME.test(call.name) || call.name.length > LIMITS.callName)
-      say(`agentCall name "${call.name}" must read "<Tool>: <action>", at most ${LIMITS.callName} characters`);
-    if (call.output.length > LIMITS.callOutput)
-      say(`agentCall output is ${call.output.length} characters, at most ${LIMITS.callOutput}`);
-  }
   checkImage(entry.mark, 'mark', say, true);
   checkImage(entry.preview, 'preview', say, false);
   if (entry.status === 'open') {

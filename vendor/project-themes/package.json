@@ -1,0 +1,12 @@
+{
+  "name": "@spiceopenlab-site/design",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The site's copy of each open project's theme: the design kit's createTheme output for each input beside it. Written by scripts/project-themes.mjs.",
+  "license": "Apache-2.0",
+  "exports": {
+    "./pepper.css": "./pepper.css",
+    "./tabrika.css": "./tabrika.css",
+    "./thali.css": "./thali.css"
+  }
+}
