@@ -1,0 +1,3 @@
+# gitleaks's configuration for the secret scan (ci.yml): the default rules, no exception.
+[extend]
+useDefault = true

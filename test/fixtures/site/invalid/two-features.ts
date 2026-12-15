@@ -1,0 +1,14 @@
+export const twoFeatures = {
+  slug: 'two-features',
+  name: 'Two features',
+  status: 'coming-soon',
+  oneLine: 'A fixture that the content check refuses.',
+  summary: 'A fixture of the content check.',
+  audience: 'For the tests of the site.',
+  howItWorks: ['Load it.'],
+  builtBy: 'Built for the tests.',
+  features: [
+    { title: 'Feature 1', body: 'What feature 1 does.' },
+    { title: 'Feature 2', body: 'What feature 2 does.' },
+  ],
+};

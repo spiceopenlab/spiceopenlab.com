@@ -1,0 +1,31 @@
+// The site's theme, in one module: the only file that names it, imports a stylesheet or imports a themes package. This copy of
+// the site is drawn in the design kit's open theme, Salt, with Salt's own faces; the live site swaps this one file for its own
+// theme. Every name it exports is part of that contract: THEME, STORAGE_KEY, TYPE_CREDIT, THEME_NOTE and SiteTheme.
+import { ThemeProvider } from '@spiceopenlab/ui/theme-provider';
+import type { ReactNode } from 'react';
+// The kit's foundation in the kit's order: Salt's scale and colours, Salt's faces, then the kit's reset and parts.
+import '@spiceopenlab/tokens/salt.css';
+import '@spiceopenlab/tokens/fonts.css';
+import '@spiceopenlab/ui/reset.css';
+import '@spiceopenlab/ui/styles.css';
+
+/** The theme `<html>` carries and the pre-paint script and the provider default to. */
+export const THEME = 'salt';
+
+/** Where the reader's light or dark choice is kept. */
+export const STORAGE_KEY = 'spiceopenlab-theme';
+
+/** The type credit the footer shows, when the theme's faces ask for one. Salt's faces ask for none on the page. */
+export const TYPE_CREDIT: string | null = null;
+
+/** The line under the design system's specimens: which theme the reader sees. */
+export const THEME_NOTE = "Shown in the kit's open theme, Salt.";
+
+/** The provider every page sits in once: the kit's own, in Salt. */
+export function SiteTheme({ children }: { children: ReactNode }) {
+  return (
+    <ThemeProvider theme={THEME} mode="system" storageKey={STORAGE_KEY}>
+      {children}
+    </ThemeProvider>
+  );
+}

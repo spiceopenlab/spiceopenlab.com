@@ -1,0 +1,2 @@
+# One package, no workspace members. No dependency runs a build script: the site needs none (a static export, no image optimiser).
+onlyBuiltDependencies: []

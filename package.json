@@ -1,0 +1,49 @@
+{
+  "name": "spiceopenlab-web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "spiceopenlab.com: the home of SPICE Open Lab's open-source projects, a static site drawn with the design kit alone.",
+  "type": "module",
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "node scripts/kit-check.mjs",
+    "test": "vitest run",
+    "test:build": "vitest run --config vitest.build.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@fontsource-variable/source-serif-4": "^5.2.9",
+    "@spiceopenlab/tokens": "0.70.0",
+    "@spiceopenlab/ui": "0.70.0",
+    "next": "^15.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "shiki": "^4.6.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.8.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "@spiceopenlab/tokens": "file:vendor/spice-design/spiceopenlab-tokens-0.70.0.tgz",
+      "@spiceopenlab/ui": "file:vendor/spice-design/spiceopenlab-ui-0.70.0.tgz"
+    }
+  }
+}
