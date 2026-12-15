@@ -7,23 +7,26 @@ import { Section } from '@spiceopenlab/ui/section';
 import { Stack } from '@spiceopenlab/ui/stack';
 import { Text } from '@spiceopenlab/ui/text';
 import type { Project } from '../content/project';
+import { AgentSession } from './agent-session';
 import { KitSpecimens } from './kit-specimens';
 import { ProjectNextStep } from './next-step';
 import { ProjectMark } from './project-mark';
 import { StatusTag } from './status-tag';
 
 /**
- * A project's home page, in this order: what it is (its mark and status over the title, the one line), who it is for, what it
- * does, how it works, who builds it, and what to do next.
+ * A project's home page, in this order: what it is (its mark and status over the title, the one line, on the brand band beside
+ * the project at work in an example agent session), who it is for, what it does, how it works, who builds it, and what to do next.
  */
 export function ProjectPage({ project }: { project: Project }) {
   return (
     <Page>
       <Stack gap={12}>
         <Hero
+          band
+          bleed
           size="poster"
-          variant={project.preview ? 'split' : 'text'}
-          image={project.preview}
+          variant="split"
+          media={<AgentSession project={project} />}
           kicker={
             <Row as="span" gap={3} align="center" wrap>
               <ProjectMark project={project} size="xl" />

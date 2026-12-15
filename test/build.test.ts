@@ -19,6 +19,14 @@ function theme(): string {
   return found;
 }
 
+/** The mode `<html>` carries before any script runs: the MODE the theme module exports, read from its source as THEME is. */
+function mode(): string {
+  const source = readFileSync(join(ROOT, 'app/theme.tsx'), 'utf8');
+  const found = /export\s+const\s+MODE\b[^=]*=\s*(['"])(light|dark|system)\1/.exec(source)?.[2];
+  if (!found) throw new Error('app/theme.tsx exports no MODE string');
+  return found;
+}
+
 const read = (file: string) => readFileSync(join(OUT, file), 'utf8');
 const parse = (file: string) => new DOMParser().parseFromString(read(file), 'text/html');
 
@@ -45,11 +53,12 @@ describe('the static build', () => {
     for (const file of FILES) expect(existsSync(join(OUT, file)), `out/${file}`).toBe(true);
   });
 
-  it.each([...PAGES.map(([file]) => file), '404.html'])('%s: lang, theme, one main region, a title and a description', (file) => {
+  it.each([...PAGES.map(([file]) => file), '404.html'])('%s: lang, theme, mode, one main region, a title and a description', (file) => {
     const doc = parse(file);
     const html = doc.documentElement;
     expect(html.getAttribute('lang')).toBe('en');
     expect(html.getAttribute('data-sp-theme')).toBe(theme());
+    expect(html.getAttribute('data-sp-mode')).toBe(mode());
     const main = doc.querySelectorAll('#main');
     expect(main).toHaveLength(1);
     expect(main[0]?.tagName).toBe('MAIN');

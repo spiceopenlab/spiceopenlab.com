@@ -13,6 +13,12 @@ export const example: OpenProject = {
     { title: 'Three', body: 'The third thing it does.' },
   ],
   howItWorks: ['Install it.', 'Run it.'],
+  agentCall: {
+    ask: 'Show me what the example does.',
+    name: 'Example: run the example',
+    input: 'example run',
+    output: 'The example ran.',
+  },
   builtBy: 'Built for the tests.',
   repository: 'https://github.com/spiceopenlab/example',
   licence: 'Apache-2.0',

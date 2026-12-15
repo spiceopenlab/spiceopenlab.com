@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { HeaderNav } from '../components/header-nav';
 import { SiteFooter } from '../components/site-footer';
 import { LAB } from '../content/lab';
-import { SiteTheme, STORAGE_KEY, THEME, TYPE_CREDIT } from './theme';
+import { MODE, SiteTheme, STORAGE_KEY, THEME, TYPE_CREDIT } from './theme';
 
 export const metadata: Metadata = {
   metadataBase: new URL(LAB.origin),
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-sp-theme={THEME} suppressHydrationWarning>
+    <html lang="en" data-sp-theme={THEME} data-sp-mode={MODE} suppressHydrationWarning>
       <head>
-        <ThemeScript storageKey={STORAGE_KEY} theme={THEME} mode="system" />
+        <ThemeScript storageKey={STORAGE_KEY} theme={THEME} mode={MODE} />
       </head>
       <body>
         <SiteTheme>

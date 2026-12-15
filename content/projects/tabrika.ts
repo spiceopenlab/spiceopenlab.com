@@ -35,6 +35,12 @@ export const tabrika: Project = {
     'A small relay on your computer answers agents as if it were the browser.',
     'The tabrika command runs your agent with the right connection, one session per agent.',
   ],
+  agentCall: {
+    ask: 'Check the new screen in my browser, signed in as me.',
+    name: 'Tabrika: open screen',
+    input: 'open https://example.com/new-screen',
+    output: 'Opened in a background tab of your browser, with your sign-ins. Your own tabs were not touched.',
+  },
   builtBy: 'Built by SPICE, whose own agents work in the team’s browsers with it every day.',
   mark: {
     src: '/projects/tabrika.png',

@@ -55,7 +55,9 @@ describe('a coming-soon project page', () => {
       for (const href of hrefs) expect(href).not.toMatch(/github\.com\/spiceopenlab\/./i);
       expect(container.textContent).not.toMatch(/licen[cs]e/i);
       expect(container.textContent).not.toMatch(/npm install|pnpm add|npx /);
-      expect(container.querySelector('code, pre')).toBeNull();
+      // The example agent session shows its tool call's input as code; no code block stands anywhere else on the page.
+      const blocks = [...container.querySelectorAll('code, pre')].filter((block) => !block.closest('[role="log"]'));
+      expect(blocks).toHaveLength(0);
       expect(screen.queryByRole('region', { name: 'Get started' })).toBeNull();
     },
   );
@@ -73,6 +75,23 @@ describe('a coming-soon project page', () => {
   it('shows no specimens on another project page', () => {
     renderPage(comingSoon[0] as Project);
     expect(screen.queryByRole('region', { name: 'A look at the parts' })).toBeNull();
+  });
+});
+
+describe('a project page\'s agent call', () => {
+  it.each([
+    ['pepper', 'Pepper: publish spec'],
+    ['tabrika', 'Tabrika: open screen'],
+    ['design-system', 'Design kit: check UI'],
+  ])('%s: its hero shows its own tool call alone, done, in a session marked as an example', (slug, call) => {
+    const project = PROJECTS.find((entry) => entry.slug === slug);
+    if (!project) throw new Error(`no project ${slug}`);
+    renderPage(project);
+    const log = within(hero(project.name)).getByRole('log', { name: 'An example agent session' });
+    expect(within(log).getByText(call)).toBeInTheDocument();
+    expect(within(log).getAllByText('Done')).toHaveLength(1);
+    expect(within(log).getByText(project.agentCall.ask)).toBeInTheDocument();
+    expect(within(log).getByRole('button', { name: /Example session/ })).toBeInTheDocument();
   });
 });
 

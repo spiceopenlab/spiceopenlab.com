@@ -32,5 +32,11 @@ export const designSystem: Project = {
     'Compose each screen from its parts and their props.',
     'Run its check over your files: it flags anything drawn by hand.',
   ],
+  agentCall: {
+    ask: 'Make sure the new screen uses only our design kit.',
+    name: 'Design kit: check UI',
+    input: 'kit-check app/',
+    output: 'Every part is from the kit: no CSS or component of its own.',
+  },
   builtBy: 'Built by SPICE, which draws its staff tools, its website and its customer app with it.',
 };

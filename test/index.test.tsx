@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import IndexPage from '../app/page';
 import { SiteTheme } from '../app/theme';
+import { LAB } from '../content/lab';
 import { PROJECTS } from '../content/projects';
 
 /** The export's links end in a slash (`trailingSlash: true` in next.config.mjs); Next reads it from this flag. */
@@ -25,7 +26,7 @@ describe('the index', () => {
   it('lists the three projects in order, each a card linking to its page', () => {
     expect(PROJECTS.every((project) => project.status === 'coming-soon')).toBe(true);
     renderIndex();
-    const cards = within(screen.getByRole('region', { name: 'Projects' })).getAllByRole('listitem');
+    const cards = within(screen.getByRole('region', { name: LAB.projects.title })).getAllByRole('listitem');
     expect(cards).toHaveLength(3);
     const links = cards.map((card) => within(card).getByRole('link'));
     expect(links.map((link) => link.textContent)).toEqual(['Pepper', 'Tabrika', 'Design system']);
@@ -34,13 +35,25 @@ describe('the index', () => {
 
   it('tags each card "Coming soon"', () => {
     renderIndex();
-    const cards = within(screen.getByRole('region', { name: 'Projects' })).getAllByRole('listitem');
+    const cards = within(screen.getByRole('region', { name: LAB.projects.title })).getAllByRole('listitem');
     for (const card of cards) expect(within(card).getByText('Coming soon')).toBeInTheDocument();
   });
 
-  it('names the lab in its hero and has the section "About the lab"', () => {
+  it('shows an agent at work beside the title: two messages, the example mark and the three tools, each done', () => {
     renderIndex();
-    expect(screen.getByRole('heading', { level: 1, name: 'SPICE Open Lab' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'The AI team’s tools, in the open' })).toBeInTheDocument();
+    const log = screen.getByRole('log', { name: 'An example agent session' });
+    expect(within(log).getByText('You')).toBeInTheDocument();
+    expect(within(log).getByText('Agent')).toBeInTheDocument();
+    expect(within(log).getByRole('button', { name: /Example session/ })).toBeInTheDocument();
+    const calls = ['Tabrika: open screen', 'Design kit: check UI', 'Pepper: publish spec'];
+    for (const name of calls) expect(within(log).getByText(name)).toBeInTheDocument();
+    expect(within(log).getAllByText('Done')).toHaveLength(3);
+  });
+
+  it('has the sections "How we work" and "About the lab"', () => {
+    renderIndex();
+    expect(screen.getByRole('region', { name: 'How we work' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'About the lab' })).toHaveAttribute('id', 'about');
   });
 

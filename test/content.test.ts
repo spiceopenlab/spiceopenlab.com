@@ -66,6 +66,14 @@ describe('the content files', () => {
     }
   });
 
+  it('give each project an agent call named for its own tool, its output within its limit', () => {
+    const tool: Record<string, string> = { pepper: 'Pepper', tabrika: 'Tabrika', 'design-system': 'Design kit' };
+    for (const project of PROJECTS) {
+      expect(project.agentCall.name.startsWith(`${tool[project.slug]}: `), project.slug).toBe(true);
+      expect(project.agentCall.output.length).toBeLessThanOrEqual(LIMITS.callOutput);
+    }
+  });
+
   it('name a repository, a licence and an install command only on an open project', () => {
     for (const project of PROJECTS) {
       if (project.status === 'open') {
