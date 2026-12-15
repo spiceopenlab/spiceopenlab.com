@@ -20,8 +20,8 @@
     "@fontsource-variable/inter": "^5.2.8",
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
     "@fontsource-variable/source-serif-4": "^5.2.9",
-    "@spiceopenlab/tokens": "0.74.0",
-    "@spiceopenlab/ui": "0.74.0",
+    "@spiceopenlab/tokens": "0.74.1",
+    "@spiceopenlab/ui": "0.74.1",
     "next": "^15.5.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -42,8 +42,8 @@
   },
   "pnpm": {
     "overrides": {
-      "@spiceopenlab/tokens": "file:vendor/spice-design/spiceopenlab-tokens-0.74.0.tgz",
-      "@spiceopenlab/ui": "file:vendor/spice-design/spiceopenlab-ui-0.74.0.tgz"
+      "@spiceopenlab/tokens": "file:vendor/spice-design/spiceopenlab-tokens-0.74.1.tgz",
+      "@spiceopenlab/ui": "file:vendor/spice-design/spiceopenlab-ui-0.74.1.tgz"
     }
   }
 }
