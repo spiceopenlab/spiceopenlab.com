@@ -3,7 +3,11 @@ import type { Project } from '../project';
 export const tabrika: Project = {
   slug: 'tabrika',
   name: 'Tabrika',
-  status: 'coming-soon',
+  status: 'open',
+  repository: 'https://github.com/spiceopenlab/tabrika',
+  licence: 'MIT',
+  install:
+    'git clone https://github.com/spiceopenlab/tabrika.git ~/.tabrika/app && cd ~/.tabrika/app && pnpm install && node src/cli/main.ts install chrome',
   oneLine: 'Lets AI agents use your own browser, with your sign-ins, in background tabs.',
   summary:
     'Tabrika gives an AI agent your running Chrome, Brave or Edge instead of a fresh browser. Agents work with your sign-ins in their own tabs, behind your work, at full speed, and many agents can work at once.',

@@ -24,7 +24,7 @@ function renderIndex() {
 
 describe('the index', () => {
   it('lists the three projects in order, each a card linking to its page', () => {
-    expect(PROJECTS.every((project) => project.status === 'coming-soon')).toBe(true);
+    expect(PROJECTS.map((project) => project.status)).toEqual(['coming-soon', 'open', 'coming-soon']);
     renderIndex();
     const cards = within(screen.getByRole('region', { name: LAB.projects.title })).getAllByRole('listitem');
     expect(cards).toHaveLength(3);
@@ -33,10 +33,14 @@ describe('the index', () => {
     expect(links.map((link) => link.getAttribute('href'))).toEqual(['/pepper/', '/tabrika/', '/design-system/']);
   });
 
-  it('tags each card "Coming soon"', () => {
+  it('tags Tabrika "Open source" and the other two "Coming soon"', () => {
     renderIndex();
     const cards = within(screen.getByRole('region', { name: LAB.projects.title })).getAllByRole('listitem');
-    for (const card of cards) expect(within(card).getByText('Coming soon')).toBeInTheDocument();
+    const [pepper, tabrika, kit] = cards;
+    if (!pepper || !tabrika || !kit) throw new Error('three cards expected');
+    expect(within(tabrika).getByText('Open source')).toBeInTheDocument();
+    expect(within(tabrika).queryByText('Coming soon')).toBeNull();
+    for (const card of [pepper, kit]) expect(within(card).getByText('Coming soon')).toBeInTheDocument();
   });
 
   it('shows an agent at work beside the title: two messages, the example mark and the three tools, each done', () => {
@@ -57,10 +61,10 @@ describe('the index', () => {
     expect(screen.getByRole('region', { name: 'About the lab' })).toHaveAttribute('id', 'about');
   });
 
-  it('ends with the next step: the code is private until it is ready, and the lab on GitHub', () => {
+  it('ends with the next step: each open project links its code from its page, and the lab on GitHub', () => {
     renderIndex();
     const next = screen.getByRole('region', { name: 'What’s next' });
-    expect(within(next).getByText('The code is private until it is ready.')).toBeInTheDocument();
+    expect(within(next).getByText('Each open project links its code from its own page.')).toBeInTheDocument();
     expect(within(next).getByRole('link', { name: /Follow SPICE Open Lab on GitHub/ })).toHaveAttribute(
       'href',
       'https://github.com/spiceopenlab',

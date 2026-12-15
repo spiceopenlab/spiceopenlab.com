@@ -111,6 +111,23 @@ describe('an open project page', () => {
   });
 });
 
+describe('Tabrika, open', () => {
+  it('links its public repository, names MIT and gives its install command, with no "Coming soon"', async () => {
+    const tabrika = PROJECTS.find((project) => project.slug === 'tabrika');
+    if (!tabrika) throw new Error('no Tabrika');
+    const { container } = renderPage(tabrika);
+    const start = screen.getByRole('region', { name: 'Get started' });
+    expect(within(start).getByRole('link', { name: /Tabrika on GitHub/ })).toHaveAttribute(
+      'href',
+      'https://github.com/spiceopenlab/tabrika',
+    );
+    expect(within(start).getByText('Licence: MIT')).toBeInTheDocument();
+    await screen.findAllByText(/git clone https:\/\/github\.com\/spiceopenlab\/tabrika\.git/);
+    expect(within(hero('Tabrika')).getByText('Open source')).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/Coming soon/);
+  });
+});
+
 describe('a project with no mark', () => {
   const initials = avatarInitials(example.name);
 
