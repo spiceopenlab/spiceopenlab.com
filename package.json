@@ -22,8 +22,8 @@
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
     "@fontsource-variable/source-serif-4": "^5.2.9",
     "@spiceopenlab-site/design": "link:vendor/project-themes",
-    "@spiceopenlab/tokens": "0.89.0",
-    "@spiceopenlab/ui": "0.89.0",
+    "@spiceopenlab/tokens": "0.90.0",
+    "@spiceopenlab/ui": "0.90.0",
     "next": "^15.5.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -44,8 +44,8 @@
   },
   "pnpm": {
     "overrides": {
-      "@spiceopenlab/tokens": "file:vendor/spice-design/spiceopenlab-tokens-0.89.0.tgz",
-      "@spiceopenlab/ui": "file:vendor/spice-design/spiceopenlab-ui-0.89.0.tgz"
+      "@spiceopenlab/tokens": "file:vendor/spice-design/spiceopenlab-tokens-0.90.0.tgz",
+      "@spiceopenlab/ui": "file:vendor/spice-design/spiceopenlab-ui-0.90.0.tgz"
     }
   }
 }
