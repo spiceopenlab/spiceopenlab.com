@@ -5,8 +5,8 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@spiceopenlab/tokens': file:vendor/spice-design/spiceopenlab-tokens-0.105.2.tgz
-  '@spiceopenlab/ui': file:vendor/spice-design/spiceopenlab-ui-0.105.2.tgz
+  '@spiceopenlab/tokens': file:vendor/spice-design/spiceopenlab-tokens-0.106.0.tgz
+  '@spiceopenlab/ui': file:vendor/spice-design/spiceopenlab-ui-0.106.0.tgz
 
 importers:
 
@@ -25,11 +25,11 @@ importers:
         specifier: link:vendor/project-themes
         version: link:vendor/project-themes
       '@spiceopenlab/tokens':
-        specifier: file:vendor/spice-design/spiceopenlab-tokens-0.105.2.tgz
-        version: file:vendor/spice-design/spiceopenlab-tokens-0.105.2.tgz(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)
+        specifier: file:vendor/spice-design/spiceopenlab-tokens-0.106.0.tgz
+        version: file:vendor/spice-design/spiceopenlab-tokens-0.106.0.tgz(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)
       '@spiceopenlab/ui':
-        specifier: file:vendor/spice-design/spiceopenlab-ui-0.105.2.tgz
-        version: file:vendor/spice-design/spiceopenlab-ui-0.105.2.tgz(@date-fns/tz@1.5.0)(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(date-fns@4.4.0)(jsdom@26.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shiki@4.6.1)(typescript@5.9.3)
+        specifier: file:vendor/spice-design/spiceopenlab-ui-0.106.0.tgz
+        version: file:vendor/spice-design/spiceopenlab-ui-0.106.0.tgz(@date-fns/tz@1.5.0)(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(date-fns@4.4.0)(jsdom@26.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shiki@4.6.1)(typescript@5.9.3)
       next:
         specifier: ^15.5.0
         version: 15.5.29(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -540,9 +540,9 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@spiceopenlab/tokens@file:vendor/spice-design/spiceopenlab-tokens-0.105.2.tgz':
-    resolution: {integrity: sha512-WKmIPvpayCT9dAZPxevlC7AZsbj+l6eeW55pZXaFwPkDel77JXZa6/mJgRL9tCN7wBTrioSX5CpBiYQDoXQgAA==, tarball: file:vendor/spice-design/spiceopenlab-tokens-0.105.2.tgz}
-    version: 0.105.2
+  '@spiceopenlab/tokens@file:vendor/spice-design/spiceopenlab-tokens-0.106.0.tgz':
+    resolution: {integrity: sha512-WROB71d16He+JFcxOFbog4u3RvjDP4PNskplSZ/n4BRBByEQ4k2i9vxJS26M4/imyZrzDaxqKh3GTPOkN/czEQ==, tarball: file:vendor/spice-design/spiceopenlab-tokens-0.106.0.tgz}
+    version: 0.106.0
     engines: {node: '>=22'}
     peerDependencies:
       '@fontsource-variable/inter': ^5.2.8
@@ -556,9 +556,9 @@ packages:
       '@fontsource-variable/source-serif-4':
         optional: true
 
-  '@spiceopenlab/ui@file:vendor/spice-design/spiceopenlab-ui-0.105.2.tgz':
-    resolution: {integrity: sha512-2SYALVFebGw2BPu6nI5cvRuiQDLPq5vbdFyOCyGQTa35A/DnakFGjZobvvxS2Nc/P2LqrP/fm5HwF6ZaysYbYw==, tarball: file:vendor/spice-design/spiceopenlab-ui-0.105.2.tgz}
-    version: 0.105.2
+  '@spiceopenlab/ui@file:vendor/spice-design/spiceopenlab-ui-0.106.0.tgz':
+    resolution: {integrity: sha512-iBDUfDmaAFW8WhwGXGazlmK51rFcjoGJRLrIF02UluwV0wDc1jXD7O8o07yvSkVTfhWcZdjZr1HA2yZ7Kyojbg==, tarball: file:vendor/spice-design/spiceopenlab-ui-0.106.0.tgz}
+    version: 0.106.0
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -1795,17 +1795,17 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@spiceopenlab/tokens@file:vendor/spice-design/spiceopenlab-tokens-0.105.2.tgz(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)':
+  '@spiceopenlab/tokens@file:vendor/spice-design/spiceopenlab-tokens-0.106.0.tgz(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)':
     optionalDependencies:
       '@fontsource-variable/inter': 5.3.2
       '@fontsource-variable/jetbrains-mono': 5.3.1
       '@fontsource-variable/source-serif-4': 5.3.2
 
-  '@spiceopenlab/ui@file:vendor/spice-design/spiceopenlab-ui-0.105.2.tgz(@date-fns/tz@1.5.0)(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(date-fns@4.4.0)(jsdom@26.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shiki@4.6.1)(typescript@5.9.3)':
+  '@spiceopenlab/ui@file:vendor/spice-design/spiceopenlab-ui-0.106.0.tgz(@date-fns/tz@1.5.0)(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(date-fns@4.4.0)(jsdom@26.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shiki@4.6.1)(typescript@5.9.3)':
     dependencies:
       '@base-ui/react': 1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@dnd-kit/core': 6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@spiceopenlab/tokens': file:vendor/spice-design/spiceopenlab-tokens-0.105.2.tgz(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)
+      '@spiceopenlab/tokens': file:vendor/spice-design/spiceopenlab-tokens-0.106.0.tgz(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)
       '@tanstack/react-table': 9.3.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-virtual': 3.14.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       country-flag-icons: 1.6.20
