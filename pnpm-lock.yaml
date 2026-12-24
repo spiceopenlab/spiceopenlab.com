@@ -5,8 +5,8 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@spiceopenlab/tokens': file:vendor/spice-design/spiceopenlab-tokens-0.115.0.tgz
-  '@spiceopenlab/ui': file:vendor/spice-design/spiceopenlab-ui-0.115.0.tgz
+  '@spiceopenlab/tokens': file:vendor/spice-design/spiceopenlab-tokens-0.115.1.tgz
+  '@spiceopenlab/ui': file:vendor/spice-design/spiceopenlab-ui-0.115.1.tgz
 
 importers:
 
@@ -25,11 +25,11 @@ importers:
         specifier: link:vendor/project-themes
         version: link:vendor/project-themes
       '@spiceopenlab/tokens':
-        specifier: file:vendor/spice-design/spiceopenlab-tokens-0.115.0.tgz
-        version: file:vendor/spice-design/spiceopenlab-tokens-0.115.0.tgz(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)
+        specifier: file:vendor/spice-design/spiceopenlab-tokens-0.115.1.tgz
+        version: file:vendor/spice-design/spiceopenlab-tokens-0.115.1.tgz(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)
       '@spiceopenlab/ui':
-        specifier: file:vendor/spice-design/spiceopenlab-ui-0.115.0.tgz
-        version: file:vendor/spice-design/spiceopenlab-ui-0.115.0.tgz(@date-fns/tz@1.5.0)(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(date-fns@4.4.0)(jsdom@26.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shiki@4.6.1)(typescript@5.9.3)
+        specifier: file:vendor/spice-design/spiceopenlab-ui-0.115.1.tgz
+        version: file:vendor/spice-design/spiceopenlab-ui-0.115.1.tgz(@date-fns/tz@1.5.0)(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(date-fns@4.4.0)(jsdom@26.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shiki@4.6.1)(typescript@5.9.3)
       next:
         specifier: ^15.5.0
         version: 15.5.29(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -540,9 +540,9 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@spiceopenlab/tokens@file:vendor/spice-design/spiceopenlab-tokens-0.115.0.tgz':
-    resolution: {integrity: sha512-ecwlQbMuGqwD5mNJGETyxxLRIh33bTCatFGHN8GuYHzrI7BjZWxmDFU+4Ern10MnnpRv6WQv/fqQvS6te2qn2g==, tarball: file:vendor/spice-design/spiceopenlab-tokens-0.115.0.tgz}
-    version: 0.115.0
+  '@spiceopenlab/tokens@file:vendor/spice-design/spiceopenlab-tokens-0.115.1.tgz':
+    resolution: {integrity: sha512-ob+XNwNRoWENfTxn+7WoUy7uC5ntYBFUChbhJ6TePJcQoVyOiltGKQSSh5pj9SIwmTfqKrXYaJiLPhV2cey5BQ==, tarball: file:vendor/spice-design/spiceopenlab-tokens-0.115.1.tgz}
+    version: 0.115.1
     engines: {node: '>=22'}
     peerDependencies:
       '@fontsource-variable/inter': ^5.2.8
@@ -556,9 +556,9 @@ packages:
       '@fontsource-variable/source-serif-4':
         optional: true
 
-  '@spiceopenlab/ui@file:vendor/spice-design/spiceopenlab-ui-0.115.0.tgz':
-    resolution: {integrity: sha512-DF4QTXXYFLqcAvyvxWF5OTIlt5xhuBbBqqxACDEoX4NmeCXpAE6KwYPEGVoQIzD4vObsxOestv4xUuEwgdzMwg==, tarball: file:vendor/spice-design/spiceopenlab-ui-0.115.0.tgz}
-    version: 0.115.0
+  '@spiceopenlab/ui@file:vendor/spice-design/spiceopenlab-ui-0.115.1.tgz':
+    resolution: {integrity: sha512-ogENLZlT8C86Ef9EqcdEb2yZ+DOyelLGDBQ3NrJyFl5JDe8xVo9zesJBsIpZUZ6+llCwthFyKhp68HhEO/Miww==, tarball: file:vendor/spice-design/spiceopenlab-ui-0.115.1.tgz}
+    version: 0.115.1
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -642,8 +642,8 @@ packages:
     peerDependencies:
       react: '>=18'
 
-  '@tanstack/react-virtual@3.14.28':
-    resolution: {integrity: sha512-zoM4eddIVUsOsunOe26ur+h6YJQbvdzU10a2tKzIovThu5P4SvEyQ+cRx0mbeKfgnR0Mz7KR/NwrZ3GzVnUF/g==}
+  '@tanstack/react-virtual@3.15.3':
+    resolution: {integrity: sha512-wKsV7pkmzp0dtZ4NImBaTph4zxYNE8HGSIXod424L4crIFlLkcJU0fxIMeh0SFznTrMV3pXMD6BcNtrn9gCMjw==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -655,8 +655,8 @@ packages:
     resolution: {integrity: sha512-zQvlxSNi2qGM3L4jh85Z6hqMfdIR5qOfD9KHOU32nuKFJGN0RlJ7UvV1lsPb1fPVhpFYI0VP3jJGxLdLDpTKjQ==}
     engines: {node: '>=20'}
 
-  '@tanstack/virtual-core@3.19.13':
-    resolution: {integrity: sha512-CyCvMm7m5JuvPW6eMPZkZBZk6diySrlUQNNRpQPiEnh2vakyghx82Hw3wW2THFUsl6xJ6uM4lSUaiA2T0oYW8w==}
+  '@tanstack/virtual-core@3.22.1':
+    resolution: {integrity: sha512-2J0eSn/KcSCY9uhKQ9FjCKX3itD2U3rHDbI1cJt6c+0VmQI8Al1urfRsUsRlSS7KuFB4iKNdxg870nazEGUW8A==}
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -914,8 +914,8 @@ packages:
       canvas:
         optional: true
 
-  libphonenumber-js@1.13.16:
-    resolution: {integrity: sha512-tIOCM9yx2Go6d5/ZANe0K+G4AZek1Ymx81HxQpf19Sri4zMP95eQbKdnUGHAvFQ4nx0PeLhFqvAfisTADXj3tQ==}
+  libphonenumber-js@1.13.18:
+    resolution: {integrity: sha512-2Llz3WJHYERXg0S23G9oSK2FX2eVDwjJlNiCaujI7CPedP44tFfChBv6f63hzuHQJnkIXoMOxQZ0M+XmEKjc3Q==}
 
   lightningcss-android-arm64@1.33.0:
     resolution: {integrity: sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==}
@@ -1108,8 +1108,8 @@ packages:
   qrcode-generator@2.0.4:
     resolution: {integrity: sha512-mZSiP6RnbHl4xL2Ap5HfkjLnmxfKcPWpWe/c+5XxCuetEenqmNFf1FH/ftXPCtFG5/TDobjsjz6sSNL0Sr8Z9g==}
 
-  react-day-picker@10.0.2:
-    resolution: {integrity: sha512-QetiKtZWE9Uaw/pM/SYNv6WPYOTRnSJ2puL0GgwkmUFMIwiY0dtjH1W4B7DOVXVNQM0ZOClGpH/heOfBSzWeiA==}
+  react-day-picker@10.0.3:
+    resolution: {integrity: sha512-FIKiz+fa1xZfxaPV16vTuVwFMjGh+XCNcRNVht7wIyXjHUc+9ITlWAB5AqfuTMbAo0RKsl/9Vp0coWPJjVxBAA==}
     engines: {node: '>=18'}
     peerDependencies:
       '@types/react': '>=16.8.0'
@@ -1123,8 +1123,8 @@ packages:
     peerDependencies:
       react: ^19.3.1
 
-  react-hook-form@7.92.0:
-    resolution: {integrity: sha512-O5ILyY5fYHN7N13Pfxpe55KboyNFsJdM03BHpshQkClJd8raugiAUGY7VjifITrfhVxyx81ko25azXCoayhf1w==}
+  react-hook-form@7.93.0:
+    resolution: {integrity: sha512-2SOCGeOwo6l9e9ztFj43WaqfxHYmum0hPtESqbfLxMJVdcDtHk6SU0Jp5ErBDNYilCO6hRJeMu79cqZuMQAhsA==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       '@types/react': '*'
@@ -1795,27 +1795,27 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@spiceopenlab/tokens@file:vendor/spice-design/spiceopenlab-tokens-0.115.0.tgz(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)':
+  '@spiceopenlab/tokens@file:vendor/spice-design/spiceopenlab-tokens-0.115.1.tgz(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)':
     optionalDependencies:
       '@fontsource-variable/inter': 5.3.2
       '@fontsource-variable/jetbrains-mono': 5.3.1
       '@fontsource-variable/source-serif-4': 5.3.2
 
-  '@spiceopenlab/ui@file:vendor/spice-design/spiceopenlab-ui-0.115.0.tgz(@date-fns/tz@1.5.0)(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(date-fns@4.4.0)(jsdom@26.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shiki@4.6.1)(typescript@5.9.3)':
+  '@spiceopenlab/ui@file:vendor/spice-design/spiceopenlab-ui-0.115.1.tgz(@date-fns/tz@1.5.0)(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(date-fns@4.4.0)(jsdom@26.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shiki@4.6.1)(typescript@5.9.3)':
     dependencies:
       '@base-ui/react': 1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@dnd-kit/core': 6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@spiceopenlab/tokens': file:vendor/spice-design/spiceopenlab-tokens-0.115.0.tgz(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)
+      '@spiceopenlab/tokens': file:vendor/spice-design/spiceopenlab-tokens-0.115.1.tgz(@fontsource-variable/inter@5.3.2)(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/source-serif-4@5.3.2)
       '@tanstack/react-table': 9.3.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-virtual': 3.14.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.15.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       country-flag-icons: 1.6.20
-      libphonenumber-js: 1.13.16
+      libphonenumber-js: 1.13.18
       lucide-react: 1.82.0(@types/react@19.3.3)(react@19.3.1)
       qrcode-generator: 2.0.4
       react: 19.3.1
-      react-day-picker: 10.0.2(@types/react@19.3.3)(react@19.3.1)
+      react-day-picker: 10.0.3(@types/react@19.3.3)(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
-      react-hook-form: 7.92.0(@types/react@19.3.3)(react@19.3.1)
+      react-hook-form: 7.93.0(@types/react@19.3.3)(react@19.3.1)
       react-resizable-panels: 4.24.3(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       signature_pad: 5.1.9
     optionalDependencies:
@@ -1853,9 +1853,9 @@ snapshots:
       - '@types/react'
       - react-dom
 
-  '@tanstack/react-virtual@3.14.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tanstack/react-virtual@3.15.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tanstack/virtual-core': 3.19.13
+      '@tanstack/virtual-core': 3.22.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
@@ -1865,7 +1865,7 @@ snapshots:
     dependencies:
       '@tanstack/store': 0.11.3
 
-  '@tanstack/virtual-core@3.19.13': {}
+  '@tanstack/virtual-core@3.22.1': {}
 
   '@testing-library/dom@10.4.2':
     dependencies:
@@ -2105,7 +2105,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  libphonenumber-js@1.13.16: {}
+  libphonenumber-js@1.13.18: {}
 
   lightningcss-android-arm64@1.33.0:
     optional: true
@@ -2276,7 +2276,7 @@ snapshots:
 
   qrcode-generator@2.0.4: {}
 
-  react-day-picker@10.0.2(@types/react@19.3.3)(react@19.3.1):
+  react-day-picker@10.0.3(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       '@date-fns/tz': 1.5.0
       date-fns: 4.4.0
@@ -2289,7 +2289,7 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-hook-form@7.92.0(@types/react@19.3.3)(react@19.3.1):
+  react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
