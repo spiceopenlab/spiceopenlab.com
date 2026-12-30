@@ -1,10 +1,12 @@
 import type { MetadataRoute } from 'next';
-import { LAB } from '../content/lab';
 import { PROJECTS, projectHref } from '../content/projects';
+import { siteOf } from '../content/sites';
 
 export const dynamic = 'force-static';
 
-/** The four pages, on the site's one public address. */
+/** The host's pages, on its one public address: www's index and the three project pages; a tool's own host, its home alone. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ['/', ...PROJECTS.map(projectHref)].map((path) => ({ url: new URL(path, LAB.origin).href }));
+  const site = siteOf();
+  const paths = site.project ? ['/'] : ['/', ...PROJECTS.map(projectHref)];
+  return paths.map((path) => ({ url: new URL(path, site.origin).href }));
 }

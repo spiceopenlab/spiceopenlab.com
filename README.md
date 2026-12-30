@@ -5,7 +5,8 @@ Tabrika and the design system. Each project has its own page, which says what it
 next; a project shows "Coming soon" until its own code is open.
 
 The site is a static Next.js export, drawn with the design kit alone (`@spiceopenlab/ui` and `@spiceopenlab/tokens`): no stylesheet,
-style or class name of its own.
+style or class name of its own. One build serves one host: `www` (the lab's own site) and one for each tool (`pepper`, `tabrika` and
+`thali`, each on its own subdomain), chosen by the `SITE` value.
 
 ## The theme
 
@@ -22,8 +23,10 @@ You need Node 24 and pnpm 10 (`corepack enable` picks the version `package.json`
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm dev                                             # http://localhost:3000
 pnpm test                                            # the unit tests
-pnpm build                                           # the static site, in out/
-pnpm test:build                                      # the tests of the built site
+pnpm build                                           # the four static sites, in sites/www, sites/pepper, sites/tabrika and sites/thali
+node scripts/build-sites.mjs pepper                  # one host alone, in sites/pepper
+SITE=pepper pnpm dev                                 # one host in development (unset, www)
+pnpm test:build                                      # the tests of the built sites
 ```
 
 `pnpm lint` runs the kit check: the site draws with the kit's parts and tokens alone.

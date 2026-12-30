@@ -1,9 +1,10 @@
 import { render, screen, within } from '@testing-library/react';
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import IndexPage from '../app/page';
-import { SiteTheme } from '../app/theme';
+import { SiteShell } from '../components/site-shell';
 import { LAB } from '../content/lab';
 import { PROJECTS } from '../content/projects';
+import { SITES } from '../content/sites';
 
 /** The export's links end in a slash (`trailingSlash: true` in next.config.mjs); Next reads it from this flag. */
 beforeAll(() => {
@@ -14,12 +15,15 @@ afterAll(() => {
   vi.unstubAllEnvs();
 });
 
+/** The index as www draws it: through the shell, as the layout does, its header and footer around the one `main`. */
 function renderIndex() {
-  return render(
-    <SiteTheme>
+  render(
+    <SiteShell site={SITES.www}>
       <IndexPage />
-    </SiteTheme>,
+    </SiteShell>,
   );
+  // what the page itself holds: the shell's header and footer are read by their own tests
+  return { container: screen.getByRole('main') };
 }
 
 describe('the index', () => {
@@ -93,4 +97,47 @@ describe('the index', () => {
       expect(href).not.toMatch(/npmjs\.com/i);
     }
   });
+});
+
+describe('the index through the shell', () => {
+  it('sits in one main region between the lab\'s header and its footer', () => {
+    renderIndex();
+    expect(screen.getAllByRole('main')).toHaveLength(1);
+    const header = screen.getByRole('banner');
+    expect(within(header).getByRole('link', { name: LAB.name })).toHaveAttribute('href', '/');
+    for (const project of PROJECTS)
+      expect(within(header).getAllByRole('link', { name: project.name })[0]).toHaveAttribute('href', `/${project.slug}/`);
+    expect(within(screen.getByRole('contentinfo')).getByText(LAB.footer.tagline)).toBeInTheDocument();
+  });
+});
+
+describe("a tool host's index", () => {
+  afterEach(() => {
+    vi.stubEnv('SITE', undefined);
+  });
+
+  it.each(PROJECTS.map((project) => [project.name, project.slug] as const))(
+    "%s: is that tool's page under its own name, with a header that leads to its own home and the lab and to no other tool",
+    (name, slug) => {
+      vi.stubEnv('SITE', slug);
+      const site = SITES[slug as 'pepper' | 'tabrika' | 'thali'];
+      render(
+        <SiteShell site={site}>
+          <IndexPage />
+        </SiteShell>,
+      );
+      expect(screen.getAllByRole('main')).toHaveLength(1);
+      expect(screen.getByRole('heading', { level: 1, name })).toBeInTheDocument();
+      const header = screen.getByRole('banner');
+      expect(within(header).getByRole('link', { name })).toHaveAttribute('href', '/');
+      const hrefs = [...header.querySelectorAll('a[href]')].map((link) => link.getAttribute('href') ?? '');
+      expect(hrefs).toContain(`${LAB.origin}/`);
+      for (const other of PROJECTS.filter((project) => project.slug !== slug)) {
+        expect(hrefs.join(' ')).not.toContain(other.slug);
+        expect(within(header).queryByRole('link', { name: other.name })).toBeNull();
+      }
+      // no other tool's project page is drawn: the lab's cards are www's
+      expect(screen.queryByRole('region', { name: LAB.projects.title })).toBeNull();
+    },
+  );
 });

@@ -1,13 +1,14 @@
 import type { MetadataRoute } from 'next';
-import { LAB } from '../content/lab';
+import { siteOf } from '../content/sites';
 
 export const dynamic = 'force-static';
 
-/** Every crawler may index the site; the sitemap lists its pages. */
+/** Every crawler may index the host; its sitemap, on its own address, lists its pages. */
 export default function robots(): MetadataRoute.Robots {
+  const { origin } = siteOf();
   return {
     rules: { userAgent: '*', allow: '/' },
-    sitemap: new URL('/sitemap.xml', LAB.origin).href,
-    host: LAB.origin,
+    sitemap: new URL('/sitemap.xml', origin).href,
+    host: origin,
   };
 }

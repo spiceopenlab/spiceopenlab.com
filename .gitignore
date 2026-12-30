@@ -1,6 +1,8 @@
 node_modules/
 .next/
 out/
+# Each host's static build (scripts/build-sites.mjs): sites/<key>/.
+sites/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store

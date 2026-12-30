@@ -4,16 +4,21 @@ import { describe, expect, it } from 'vitest';
 import { SiteTheme, THEME_NOTE } from '../app/theme';
 import { ProjectCard } from '../components/project-card';
 import { ProjectPage } from '../components/project-page';
+import { SiteShell } from '../components/site-shell';
 import type { ComingSoonProject, Project } from '../content/project';
 import { PROJECTS } from '../content/projects';
+import { SITES } from '../content/sites';
 import { example } from './fixtures/site/projects/example';
 
+/** A project's page as www draws it: through the shell, as the layout does, its header and footer around the one `main`. */
 function renderPage(project: Project) {
-  return render(
-    <SiteTheme>
+  render(
+    <SiteShell site={SITES.www}>
       <ProjectPage project={project} />
-    </SiteTheme>,
+    </SiteShell>,
   );
+  // what the page itself holds: the shell's header and footer are read by their own tests
+  return { container: screen.getByRole('main') };
 }
 
 /** The hero: the section that holds the page's one h1. */

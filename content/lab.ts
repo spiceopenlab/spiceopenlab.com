@@ -2,7 +2,7 @@
 
 export const LAB = {
   name: 'SPICE Open Lab',
-  /** The site's one public address: canonical URLs, the sitemap and the share cards are built on it. */
+  /** www's one public address, the lab's own site; `content/sites.ts` gives each host its own. */
   origin: 'https://www.spiceopenlab.com',
   title: 'SPICE Open Lab: the AI team’s tools, in the open',
   description:

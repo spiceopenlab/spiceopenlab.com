@@ -12,23 +12,39 @@ import { Text } from '@spiceopenlab/ui/text';
 import type { Metadata } from 'next';
 import { LabNextStep } from '../components/next-step';
 import { ProjectCard } from '../components/project-card';
+import { ProjectPage } from '../components/project-page';
 import { LAB } from '../content/lab';
 import { PROJECTS } from '../content/projects';
+import { siteOf } from '../content/sites';
 
-export const metadata: Metadata = {
-  title: { absolute: LAB.title },
-  description: LAB.description,
-  alternates: { canonical: '/' },
-  openGraph: { siteName: LAB.name, title: LAB.title, description: LAB.description, type: 'website', url: '/' },
-  twitter: { card: 'summary', title: LAB.title, description: LAB.description },
-};
+/** The host's home page: its own title and words, at its own address. */
+export function generateMetadata(): Metadata {
+  const site = siteOf();
+  return {
+    title: { absolute: site.title },
+    description: site.description,
+    alternates: { canonical: '/' },
+    openGraph: { siteName: site.name, title: site.title, description: site.description, type: 'website', url: '/' },
+    twitter: { card: 'summary', title: site.title, description: site.description },
+  };
+}
 
 /**
- * The index: the AI team's tools in the open, beside an agent at work with them on the brand band; the three tools as cards,
- * each in its own theme; how the team works, on a quiet band; about the lab, its title beside its words; and what to do next.
- * Each section rises into place once as it scrolls in (the kit's entrance: at once with no script or under reduced motion).
+ * The home page of the host this build is for: on www the lab's index; on a tool's own host, that tool's project page, as www
+ * draws it at its own path.
  */
 export default function IndexPage() {
+  const site = siteOf();
+  if (site.project) return <ProjectPage project={site.project} />;
+  return <LabIndex />;
+}
+
+/**
+ * The lab's index: the AI team's tools in the open, on the brand band; the three tools as cards, each in its own theme; how the
+ * team works, on a quiet band; about the lab, its title beside its words; and what to do next. Each section rises into place once
+ * as it scrolls in (the kit's entrance: at once with no script or under reduced motion).
+ */
+function LabIndex() {
   return (
     <Page>
       <Stack gap={12}>
