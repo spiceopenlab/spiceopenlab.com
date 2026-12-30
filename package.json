@@ -36,7 +36,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.3.0",
-    "jsdom": "^26.0.0",
+    "jsdom": "^31.3.0",
     "typescript": "^5.9.3",
     "vite": "^8.4.0",
     "vitest": "^5.1.2",
@@ -45,7 +45,8 @@
   "pnpm": {
     "overrides": {
       "@spiceopenlab/tokens": "file:vendor/spice-design/spiceopenlab-tokens-0.134.0.tgz",
-      "@spiceopenlab/ui": "file:vendor/spice-design/spiceopenlab-ui-0.134.0.tgz"
+      "@spiceopenlab/ui": "file:vendor/spice-design/spiceopenlab-ui-0.134.0.tgz",
+      "next>postcss": "^8.5.35"
     }
   }
 }
