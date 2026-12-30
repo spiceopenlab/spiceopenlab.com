@@ -4,7 +4,7 @@
   "private": true,
   "description": "spiceopenlab.com: the home of SPICE Open Lab's open-source projects, a static site drawn with the design kit alone.",
   "type": "module",
-  "packageManager": "pnpm@10.11.0",
+  "packageManager": "pnpm@10.11.1",
   "engines": {
     "node": ">=24.0.0"
   },
