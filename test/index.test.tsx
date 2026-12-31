@@ -117,7 +117,7 @@ describe("a tool host's index", () => {
   });
 
   it.each(PROJECTS.map((project) => [project.name, project.slug] as const))(
-    "%s: is that tool's page under its own name, with a header that leads to its own home and the lab and to no other tool",
+    "%s: is that tool's own site, its h1 its headline, with a header that leads to its own sections and the lab and to no other tool",
     (name, slug) => {
       vi.stubEnv('SITE', slug);
       const site = SITES[slug as 'pepper' | 'tabrika' | 'thali'];
@@ -127,17 +127,40 @@ describe("a tool host's index", () => {
         </SiteShell>,
       );
       expect(screen.getAllByRole('main')).toHaveLength(1);
-      expect(screen.getByRole('heading', { level: 1, name })).toBeInTheDocument();
+      expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+      expect(screen.getByRole('heading', { level: 1, name: site.project.headline })).toBeInTheDocument();
+      expect(screen.queryByRole('heading', { level: 1, name })).toBeNull();
       const header = screen.getByRole('banner');
       expect(within(header).getByRole('link', { name })).toHaveAttribute('href', '/');
       const hrefs = [...header.querySelectorAll('a[href]')].map((link) => link.getAttribute('href') ?? '');
-      expect(hrefs).toContain(`${LAB.origin}/`);
+      for (const href of ['#features', '#how', '#get', `${LAB.origin}/`]) expect(hrefs).toContain(href);
       for (const other of PROJECTS.filter((project) => project.slug !== slug)) {
         expect(hrefs.join(' ')).not.toContain(other.slug);
         expect(within(header).queryByRole('link', { name: other.name })).toBeNull();
       }
-      // no other tool's project page is drawn: the lab's cards are www's
+      // the sections its header leads to are on the page
+      const main = screen.getByRole('main');
+      for (const id of ['features', 'how', 'get']) expect(main.querySelector(`#${id}`), `#${id}`).not.toBeNull();
+      // no other tool's site is drawn: the lab's cards are www's
       expect(screen.queryByRole('region', { name: LAB.projects.title })).toBeNull();
+    },
+  );
+
+  it.each(PROJECTS.map((project) => [project.name, project.slug] as const))(
+    '%s: names its repository once it is open, and no repository of its own before',
+    (_name, slug) => {
+      vi.stubEnv('SITE', slug);
+      const site = SITES[slug as 'pepper' | 'tabrika' | 'thali'];
+      render(
+        <SiteShell site={site}>
+          <IndexPage />
+        </SiteShell>,
+      );
+      const own = [...screen.getByRole('main').querySelectorAll('a[href]'), ...screen.getByRole('banner').querySelectorAll('a[href]')]
+        .map((link) => link.getAttribute('href') ?? '')
+        .filter((href) => /github\.com\/spiceopenlab\/./i.test(href));
+      if (site.project.status === 'open') expect(own).toContain(site.project.repository);
+      else expect(own).toEqual([]);
     },
   );
 });

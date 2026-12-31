@@ -12,7 +12,7 @@ import { Text } from '@spiceopenlab/ui/text';
 import type { Metadata } from 'next';
 import { LabNextStep } from '../components/next-step';
 import { ProjectCard } from '../components/project-card';
-import { ProjectPage } from '../components/project-page';
+import { ToolSite } from '../components/tool-site/tool-site';
 import { LAB } from '../content/lab';
 import { PROJECTS } from '../content/projects';
 import { siteOf } from '../content/sites';
@@ -30,12 +30,11 @@ export function generateMetadata(): Metadata {
 }
 
 /**
- * The home page of the host this build is for: on www the lab's index; on a tool's own host, that tool's project page, as www
- * draws it at its own path.
+ * The home page of the host this build is for: on www the lab's index; on a tool's own host, that tool's own landing site.
  */
 export default function IndexPage() {
   const site = siteOf();
-  if (site.project) return <ProjectPage project={site.project} />;
+  if (site.project) return <ToolSite project={site.project} />;
   return <LabIndex />;
 }
 

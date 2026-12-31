@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
 // The four static builds, one per host (`pnpm build`: scripts/build-sites.mjs writes sites/www, sites/pepper, sites/tabrika and
 // sites/thali), read as the static export serves them. Run `pnpm build` first.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { LAB } from '../content/lab';
+import { MEDIA } from '../content/media';
 import { PROJECTS } from '../content/projects';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,6 +47,27 @@ const dir = (host: Host) => join(SITES, host);
 const read = (host: Host, file: string) => readFileSync(join(dir(host), file), 'utf8');
 const parse = (host: Host, file: string) => new DOMParser().parseFromString(read(host, file), 'text/html');
 const hrefs = (root: ParentNode) => [...root.querySelectorAll('a[href]')].map((link) => link.getAttribute('href') ?? '');
+
+/**
+ * What a first visit downloads: index.html, every script and stylesheet it links on its own host, each gzipped at level 9, and
+ * the poster of the first clip in `main` (its hero, in the document's order), which an image already is.
+ */
+function firstLoad(host: Host) {
+  const doc = parse(host, 'index.html');
+  const gzipped = (bytes: Buffer) => gzipSync(bytes, { level: 9 }).length;
+  const assets = [
+    ...new Set(
+      [...doc.querySelectorAll('script[src], link[rel="stylesheet"][href], link[rel="preload"][as="script"][href], link[rel="preload"][as="style"][href]')]
+        .map((node) => node.getAttribute('src') ?? node.getAttribute('href') ?? '')
+        .filter((path) => path.startsWith('/') && !path.startsWith('//'))
+        .map((path) => path.split(/[?#]/)[0] ?? ''),
+    ),
+  ];
+  const poster = doc.querySelector('main video')?.getAttribute('poster');
+  const posterBytes = poster ? readFileSync(join(dir(host), poster.split(/[?#]/)[0] ?? '')).length : 0;
+  const bytes = gzipped(readFileSync(join(dir(host), 'index.html'))) + assets.reduce((sum, path) => sum + gzipped(readFileSync(join(dir(host), path))), 0) + posterBytes;
+  return { bytes, assets, poster: posterBytes };
+}
 
 const FILES = ['index.html', '404.html', 'sitemap.xml', 'robots.txt', '_headers', '_redirects'];
 const WWW_PAGES: [file: string, canonical: string][] = [
@@ -194,16 +217,60 @@ describe.each(TOOLS)("the static build of %s's own host", (slug) => {
     for (const other of others) expect(existsSync(join(dir(slug), 'media', other)), `sites/${slug}/media/${other}/`).toBe(false);
   });
 
-  it('holds its name: in its title, its h1 and its footer, with its own mark, in its own theme', () => {
+  it('holds its name in its title, its header and its footer, its own mark, and its headline as the one h1', () => {
     const doc = parse(slug, 'index.html');
     expect(doc.title).toMatch(new RegExp(`^${project.name}\\b`));
-    expect(doc.querySelector('main h1')?.textContent).toContain(project.name);
-    expect(doc.querySelector('main')?.textContent).toContain(project.name);
-    expect(themes(doc)).toEqual([slug]);
-    expect(doc.querySelector(`main img[src="/projects/${slug}.svg"]`)).not.toBeNull();
+    const titles = [...doc.querySelectorAll('h1')];
+    expect(titles).toHaveLength(1);
+    expect(titles[0]?.textContent?.trim()).toBe(project.headline);
+    expect(titles[0]?.closest('main')).not.toBeNull();
+    // its own theme from the header down: the page's root, and no other tool's scope but Thali's own examples
+    expect(doc.documentElement.getAttribute('data-sp-theme')).toBe(slug);
+    expect(doc.querySelector(`header img[src="/projects/${slug}.svg"]`)).not.toBeNull();
+    expect(doc.querySelector('header')?.textContent).toContain(project.name);
+    const scopes = themes(doc);
+    if (slug === 'thali') expect(scopes).toEqual(expect.arrayContaining(['thali', 'salt', 'pepper', 'tabrika']));
+    else for (const other of TOOLS.filter((tool) => tool !== slug)) expect(scopes).not.toContain(other);
     const footer = doc.querySelector('footer')?.textContent ?? '';
     expect(footer).toContain(project.name);
     expect(footer).toContain(project.oneLine);
+  });
+
+  it('holds its sections, and leads to them from its header', () => {
+    const doc = parse(slug, 'index.html');
+    for (const id of ['features', 'how', 'get']) expect(doc.querySelector(`main #${id}`), `#${id}`).not.toBeNull();
+    expect(hrefs(doc.querySelector('header') ?? document)).toEqual(expect.arrayContaining(['#features', '#how', '#get']));
+  });
+
+  it('holds only its own media folder, and every file its clips and stills name', () => {
+    const media = join(dir(slug), 'media');
+    if (existsSync(media)) expect(readdirSync(media)).toEqual([slug]);
+    const doc = parse(slug, 'index.html');
+    for (const node of doc.querySelectorAll('main video[src], main video[poster], main img[src^="/media/"]'))
+      for (const source of [node.getAttribute('src'), node.getAttribute('poster')]) {
+        if (!source) continue;
+        expect(source.startsWith(`/media/${slug}/`), source).toBe(true);
+        expect(existsSync(join(dir(slug), source)), `sites/${slug}${source}`).toBe(true);
+      }
+    for (const entry of MEDIA.filter((item) => item.tool === slug))
+      for (const file of [entry.src, ...(entry.poster ? [entry.poster] : [])]) expect(existsSync(join(dir(slug), file)), file).toBe(true);
+  });
+
+  it('gives every video a poster and none an autoplay, and a clip in its hero once its clip is recorded', () => {
+    const doc = parse(slug, 'index.html');
+    for (const clip of doc.querySelectorAll('video')) {
+      expect(clip.getAttribute('poster'), 'a clip needs its poster').toMatch(/^\/media\//);
+      expect(clip.hasAttribute('autoplay')).toBe(false);
+    }
+    if (MEDIA.some((entry) => entry.id === `${slug}-hero`)) expect(doc.querySelector('main video'), 'its hero clip').not.toBeNull();
+  });
+
+  it("loads its first screen in at most 500,000 bytes (index.html, its scripts and styles gzipped at level 9, and the hero poster), or the lab's own plus 100,000 when that is over 400,000", () => {
+    const own = firstLoad(slug);
+    const www = firstLoad('www');
+    const lab = www.bytes - www.poster;
+    const ceiling = lab > 400_000 ? lab + 100_000 : 500_000;
+    expect(own.bytes, `sites/${slug}: ${own.assets.length + 1} files and ${own.poster} bytes of poster`).toBeLessThanOrEqual(ceiling);
   });
 
   it("links its own home and the lab's site from its header, and no other tool's site", () => {

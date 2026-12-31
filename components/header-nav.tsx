@@ -9,28 +9,36 @@ import { SkipLink } from '@spiceopenlab/ui/visually-hidden';
 import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { LAB } from '../content/lab';
 import { PROJECTS, projectHref } from '../content/projects';
-import type { Site } from '../content/sites';
+import type { LabSite, Site } from '../content/sites';
+import { ToolHeader } from './tool-site/header';
 
 /** A path with one trailing slash, as the static export serves it. */
 const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
 
-/** The header's links on a host: on www, the three projects' pages; on a tool's own host, the lab's site, and no other tool's. */
-function linksOf(site: Site): { id: string; label: string; href: string }[] {
-  if (site.project) return [{ id: 'lab', label: LAB.name, href: `${LAB.origin}/` }];
+/** www's header links: the three projects' pages. */
+function linksOf(): { id: string; label: string; href: string }[] {
   return PROJECTS.map((project) => ({ id: projectHref(project), label: project.name, href: projectHref(project) }));
 }
 
 /**
- * The whole header, from the kit's parts alone: the host's name home, its links, and the light/dark switch. Under 48rem the kit
- * folds the links and the switch into its drawer, with its focus trap and Escape. A client island: the current page is read from
- * the address, and the host comes from the layout as a prop.
+ * The header of the host this build is for: on a tool's own host its own header (`ToolHeader`: its sections, the lab, and its
+ * call); on www the lab's. The host comes from the layout as a prop.
  */
 export function HeaderNav({ site }: { site: Site }) {
+  if (site.project) return <ToolHeader project={site.project} />;
+  return <LabHeaderNav site={site} />;
+}
+
+/**
+ * www's header, from the kit's parts alone: the lab's name home, the projects, and the light/dark switch. Under 48rem the kit
+ * folds the links and the switch into its drawer, with its focus trap and Escape. A client island: the current page is read from
+ * the address.
+ */
+function LabHeaderNav({ site }: { site: LabSite }) {
   const pathname = withSlash(usePathname() ?? '/');
   const [open, setOpen] = useState(false);
-  const items = linksOf(site);
+  const items = linksOf();
   const current = items.find((item) => item.href === pathname)?.id;
 
   useEffect(() => {
@@ -48,7 +56,7 @@ export function HeaderNav({ site }: { site: Site }) {
         </NextLink>
       </Link>
       <NavigationMenu
-        label={site.project ? 'Main' : 'Projects'}
+        label="Projects"
         items={items}
         current={current}
         drawer="phone"
